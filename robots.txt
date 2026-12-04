@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apathtojannah.com/sitemap.xml
