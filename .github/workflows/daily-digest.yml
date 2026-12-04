@@ -1,0 +1,15 @@
+name: daily-visitor-digest
+on:
+  schedule:
+    - cron: "5 18 * * *"
+    - cron: "5 19 * * *"
+  workflow_dispatch: {}
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call digest endpoint
+        env:
+          DIGEST_KEY: ${{ secrets.DIGEST_KEY }}
+        run: |
+          curl -sS -m 60 "https://apatj-notify.pages.dev/digest?auto=1&k=${DIGEST_KEY}"
